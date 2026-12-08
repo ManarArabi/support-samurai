@@ -21,12 +21,12 @@ A Claude skill that acts as a dev-support teammate on a Slack channel. It watche
 
 ## What it does
 
-- **Onboarding (first run).** Asks, one step at a time: your role, the channel(s) to watch, whether and how to validate answers against read-only data, access to your code repositories (required) and ticket tracker, then builds a map of people, squads and code domains and asks you to confirm it. Then the scan schedule (every 5, 30 or 60 minutes, with working hours), reply style, people it must never reply to, and the reply mode.
+- **Onboarding (first run).** Asks, one step at a time: your role, the channel(s) to watch, whether and how to validate answers against read-only data, access to your code repositories (required) and ticket tracker, then builds a map of people, squads and code domains and asks you to confirm it. Then when it's on (days and time slots, several per day if you like, checking every 5, 30 or 60 minutes), where it runs (local or cloud), reply style, people it must never reply to, and the reply mode.
 - **Playbook.** At the end of onboarding it writes a playbook you can read and edit: your profile, never-reply list, team map, routing, ticket conventions, domain glossary, checklist, and a "Lessons learned" section that grows with each correction. Every scan reads it first, and a daily refresh keeps it current. See [`support-samurai/playbook-template.md`](support-samurai/playbook-template.md).
 - **Each scan.** Picks up new questions (👀), triages them (own-side bug, other-side bug, missing requirement, test-data/usage issue, decision needed), routes it to the right person (subtask assignee, lead or product owner, mentioned by Slack id), traces the full code path, checks the data, and marks what is confirmed vs a hypothesis.
 - **Stale data check.** For precomputed data (feeds, caches, aggregates, search indexes), it compares when the data was built with when its inputs changed, and tells "out of date" apart from "wrong".
 - **Status reactions.** 👀 while it works, ⏳ while a thread waits on someone (product, the asker, a fix), ✅ once answered.
-- **Working hours.** No scans outside your hours; the first scan of the day picks up everything that came in overnight, oldest first.
+- **Time slots.** No scans outside your days and slots; the first scan of a slot picks up everything that came in meanwhile, oldest first.
 - **Pre-draft checklist.** Every reply passes a checklist before it is saved: data checked, full ids, real domain names, ticket quote before calling anything a bug, production vs staging stated correctly, no personal promises, and more.
 - **Notifications.** Tells you immediately about production bugs and about anything waiting on your permission. Reminds you about pending drafts at most hourly.
 - **Learning.** Turns your corrections into rules it follows next time.
@@ -86,6 +86,17 @@ cp -r support-samurai ~/.claude/skills/
 ```
 
 **Claude Code (one project):** copy the folder into `.claude/skills/` in that repository.
+
+### Setup choices
+
+During setup the skill asks, among other things:
+
+- **When it's on:** which days and which time slots in your timezone. A day can have several slots, e.g. 10:00-13:00 and 14:00-17:00. It scans only inside them.
+- **Where it runs:**
+  - **Local:** on your computer. Keep it on and awake during your slots. Best when data checks need your machine (VPN, direct database connection, local env vars).
+  - **Cloud:** as scheduled cloud tasks, whether your laptop is on or off. Cloud usually can't reach databases behind a VPN, so data checks need an HTTPS route, or it asks you instead.
+
+  It explains the tradeoff and recommends one based on how it reaches your data.
 
 Then start a session and say "set up Support Samurai" (or "set up Slack dev support"). The skill runs onboarding on first use and saves your answers as a support profile in memory.
 

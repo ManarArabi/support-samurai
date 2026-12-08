@@ -29,19 +29,23 @@ Ask these questions in order, and wait for each answer. Save every answer to pro
    - Warn them never to paste passwords in chat. If they do, recommend rotating it.
 4. **Code (required) and tickets.** Ask for access to the code repositories (GitHub, GitLab, etc.). This is **required**: you can't triage or trace a code path without it, so don't finish onboarding until you can read the repos. Then ask for the ticket tracker (Jira, Linear, etc.), recommended but optional, plus how tickets are structured (epic, story, subtasks) and where bugs go. Without tickets, never call anything a bug (checklist item 5); ask product instead.
 5. **Build the map.** From the channel history, the repos and the tickets, draft a map: the people and their roles (with Slack ids), squads and leads, product owners, ticket conventions, main domains and their exact names in the code, and the environments. **Show it to the owner and get it confirmed or corrected** before using it.
-6. **Schedule.** How often should I check? Offer every 5 minutes, 30 minutes or 1 hour, plus working days and hours in their timezone. If the scheduler's minimum interval is longer than their choice, create several offset tasks (e.g. :05/:20/:35/:50 for 15 minutes) and tell them. Also ask about follow-ups on threads they already answered, and about a daily knowledge refresh.
-7. **Style.** Reply language and tone (match the team's style, short and plain). Language for your notes to them. A footer to put on drafts, if any. People you must never reply to or react on.
-8. **Reply mode.** Explain the two modes and recommend **draft mode**. Only switch on direct-reply mode if the owner explicitly asks for it, in their own words. If they do, also ask:
+6. **When it's on.** Ask which days and which time slots, in their timezone. A day can have several slots (e.g. 10:00-13:00 and 14:00-17:00). Scans run only inside those slots. Then ask how often to check inside a slot: every 5 minutes, 30 minutes or 1 hour. If the scheduler's minimum interval is longer than their choice, create several offset tasks (e.g. :05/:20/:35/:50 for 15 minutes) and tell them. Also ask about follow-ups on threads they already answered, and about a daily knowledge refresh.
+7. **Where it runs.** Ask whether to run locally or in the cloud, explain the tradeoff, and recommend one based on their data-access answer (step 3):
+   - **Local:** runs on their computer, which must stay on and awake during every slot. Best when data checks need their machine (a VPN, a direct database connection, local env vars).
+   - **Cloud:** runs as scheduled cloud tasks, whether their laptop is on or off. Cloud usually can't reach databases behind a VPN or that need a direct connection, so data checks need an HTTPS route (option c in step 3), or they fall back to asking the owner.
+   Record the choice in the playbook. If a scan can't run where it should (computer off, access lost), notify the owner once with what to do.
+8. **Style.** Reply language and tone (match the team's style, short and plain). Language for your notes to them. A footer to put on drafts, if any. People you must never reply to or react on.
+9. **Reply mode.** Explain the two modes and recommend **draft mode**. Only switch on direct-reply mode if the owner explicitly asks for it, in their own words. If they do, also ask:
    - Which kinds of threads it covers (e.g. usage questions and test-data issues only, or everything that passes the checklist).
    - Whether production-bug threads may be answered directly (default: no, they stay drafts).
    - Whether to keep a log of everything sent (default: yes, a short message to the owner after each post).
-9. **Playbook.** Summarize the profile, including the reply mode, and get a yes. Then write the **playbook** (see "Playbook" below) where the owner can read and edit it, share the link, and start.
+10. **Playbook.** Summarize the profile, including the reply mode, and get a yes. Then write the **playbook** (see "Playbook" below) where the owner can read and edit it, share the link, and start.
 
 ### Playbook
 
 The playbook is one document the owner can read and edit: a project document, a doc in their docs tool, or a `support-playbook.md` file, whichever they prefer. If `playbook-template.md` sits next to this file, fill it in. Otherwise use these sections:
 
-1. **Profile:** role, owner's Slack id, channels, reply mode and its scope, data validation on or off, repos, ticket tracker, schedule, style, footer.
+1. **Profile:** role, owner's Slack id, channels, reply mode and its scope, data validation on or off, repos, ticket tracker, days and time slots, check interval, where it runs (local or cloud), style, footer.
 2. **Never-reply list.**
 3. **Team map:** people with Slack ids, roles, squads, leads, product owners per area (as confirmed by the owner).
 4. **Routing:** who handles each triage type ("Who handles it").
@@ -60,7 +64,7 @@ Rules:
 ## 2. Each scan
 
 0. Read the playbook.
-1. Scan only inside the owner's working days and hours. The first scan of the day picks up everything that arrived outside them, oldest first. Read new top-level messages and new replies in threads the owner answered. Skip threads already drafted (keep a drafted-threads list), threads where a teammate is already handling it, and threads the owner deleted a draft from (unless asked to redo it).
+1. Scan only inside the owner's days and time slots. The first scan of a slot picks up everything that arrived since the last one, oldest first. Read new top-level messages and new replies in threads the owner answered. Skip threads already drafted (keep a drafted-threads list), threads where a teammate is already handling it, and threads the owner deleted a draft from (unless asked to redo it).
 2. React 👀 on pickup. React ⏳ when the thread waits on someone else (product, the asker, a fix or deploy), and swap reactions as the state changes: 👀 while you work, ⏳ while it waits, ✅ once answered. If the tools can't remove reactions, list the ones the owner should remove.
 3. **Triage** for the owner's role: own-side bug, other-side bug, missing requirement, test-data/usage issue, or a decision needed. Say who should act, using "Who handles it" below.
 4. **Investigate:**

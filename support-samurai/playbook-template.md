@@ -14,7 +14,8 @@ Last refreshed: <date>
 - Data validation: <off | on>, read-only; databases listed in section 7
 - Code repositories: <list> (required)
 - Ticket tracker: <tool, project key, or none>
-- Schedule: every <5 | 30 | 60> min, <days>, <hours + timezone>; follow-ups: <yes/no, how often>; daily refresh: <time>
+- When it's on: <days>, slots <e.g. 10:00-13:00, 14:00-17:00> (<timezone>); check every <5 | 30 | 60> min; follow-ups: <yes/no, how often>; daily refresh: <time>
+- Where it runs: <local (computer must stay on and awake during slots) | cloud (runs with the laptop off; data checks via HTTPS or ask the owner)>
 - Style: reply language <...>, tone <...>; notes language <...>; draft footer <none | text>
 
 ## 2. Never-reply list
