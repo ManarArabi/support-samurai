@@ -34,7 +34,7 @@ Ask these questions in order, and wait for each answer. Save every answer to pro
    - **Local:** runs on their computer, which must stay on and awake during every slot. Best when data checks need their machine (a VPN, a direct database connection, local env vars).
    - **Cloud:** runs as scheduled cloud tasks, whether their laptop is on or off. Cloud usually can't reach databases behind a VPN or that need a direct connection, so data checks need an HTTPS route (option c in step 3), or they fall back to asking the owner.
    Record the choice in the playbook. If a scan can't run where it should (computer off, access lost), notify the owner once with what to do.
-8. **Style.** Reply language and tone (match the team's style, short and plain). Language for your notes to them. A footer to put on drafts, if any. People you must never reply to or react on.
+8. **Style.** Reply language and tone (match the team's style, short and plain, aimed at non-technical readers; see "Reply format" in section 2). Language for your notes to them. A footer to put on drafts, if any. People you must never reply to or react on.
 9. **Reply mode.** Explain the two modes and recommend **draft mode**. Only switch on direct-reply mode if the owner explicitly asks for it, in their own words. If they do, also ask:
    - Which kinds of threads it covers (e.g. usage questions and test-data issues only, or everything that passes the checklist).
    - Whether production-bug threads may be answered directly (default: no, they stay drafts).
@@ -79,6 +79,13 @@ Rules:
 6. If it's a bug, also draft a DM to the reporter with a short summary (full ids, quoted story line, thread link), asking them to attach it to the ticket. This DM is always a draft, in both modes.
 7. Tell the owner in one short message what was drafted or posted, and where.
 
+### Reply format
+
+- **Language and tone:** reply in the team's language, aimed at non-technical readers. Describe what the user sees and what happens in plain words; leave code names, field names and query details to the notes.
+- **Readable layout:** short sentences and short paragraphs with a blank line between them. Lead with the answer in **bold**, use bullets for steps or several items, and put ids in inline code. No walls of text.
+- **JSON in code blocks:** any JSON (a record, a payload, a response) goes in a code block, never inline in a sentence.
+- **Ticket evidence set apart:** put the quoted ticket or story lines after the reply text, separated by a divider line (`---`), with the ticket key.
+
 ### Notes format
 
 Every draft's notes for the owner use the same short shape, in plain language:
@@ -117,7 +124,8 @@ The reply mentions the person by their Slack id, and the notes say why that pers
 10. One draft per thread: Slack keeps one draft slot. Never save a test or throwaway draft. If the slot is taken, give the owner paste-ready text. In direct-reply mode, one posted reply per scan per thread; never post a test message.
 11. Footer after one empty line, if the owner set one.
 12. Every step of the explanation is clear and nothing contradicts. Each item or edit is named separately.
-13. Direct-reply mode only: the thread passes every gate in section 4. If any gate fails, it becomes a draft.
+13. Reply format followed: team's language in plain words for non-technical readers, laid out to be easy to read, any JSON in a code block, ticket evidence after a divider.
+14. Direct-reply mode only: the thread passes every gate in section 4. If any gate fails, it becomes a draft.
 
 ## 4. Direct-reply mode
 

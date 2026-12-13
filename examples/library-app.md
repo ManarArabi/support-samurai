@@ -6,7 +6,19 @@ A fictional thread in a fictional public-library app:
 
 Support Samurai reacts 👀, reads the story, traces the My Lists query **and** the importer that wrote the list, and looks the list up in staging. Then it saves this draft in the thread:
 
-> Yes, this is a bug on our side. Reading list `list_7041` came from a CSV import, which doesn't set an owner, and My Lists shows lists with no owner to every member. That's why `qa.member2` sees it. LIB-212 says a member sees only the lists they own. Please open a bug with this list id and the story line; the team will handle it.
+> **Yes, this is a bug on our side.**
+>
+> - Reading list `list_7041` was added through the bulk import, and lists added that way have no owner.
+> - My Lists shows lists with no owner to every member, which is why `qa.member2` sees it.
+>
+> Please open a bug with this list id and the story line; the team will handle it.
+>
+> ```json
+> { "id": "list_7041", "name": "Summer thrillers", "ownerId": null, "source": "csv_import" }
+> ```
+>
+> ---
+> **LIB-212:** "Reading lists are private: a member sees only the lists they own."
 >
 > ---
 > *Notes for you, delete before sending*
@@ -16,6 +28,6 @@ Support Samurai reacts 👀, reads the story, traces the My Lists query **and** 
 > - **Reply says:** bug, cause, ask QA to open it.
 > - **Open question:** should imported lists belong to the member who imported them? (product)
 > - **Ticket:** LIB-212, "Reading lists are private: a member sees only the lists they own."
-> - **Checklist:** ✅ all 13 items
+> - **Checklist:** ✅ all 14 items
 
 You read it, delete the notes, and press send.
